@@ -1,4 +1,4 @@
 # Anish Wanare — Portfolio
 
-THE DAY THE INTERNET DIED — a scroll-driven Three.js doomsday portfolio.
+Anish's Workshop — a floating miniature island portfolio built with Three.js. Scroll to tour the districts.
 Live: https://anishwanare.netlify.app
