@@ -1,4 +1,4 @@
 # Anish Wanare — Portfolio
 
-Anish's Workshop — a floating miniature island portfolio built with Three.js. Scroll to tour the districts.
+Deewaron ke peeche — scroll to travel through Anish's house; the work behind the walls is his. Built with Three.js.
 Live: https://anishwanare.netlify.app
