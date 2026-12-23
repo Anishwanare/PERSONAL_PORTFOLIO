@@ -107,7 +107,7 @@ padding:30px clamp(16px,5vw,56px) 64px}
 color:var(--ink);border-radius:3px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;
 padding:13px 22px;min-height:48px;cursor:pointer}
 .closeBtn:hover{background:var(--amber);color:#241505}
-.roomList{display:grid;gap:0;border-top:1px solid var(--line)}
+.roomList{display:grid;gap:0}
 .roomList button{display:flex;align-items:baseline;gap:18px;text-align:left;cursor:pointer;background:none;
 border:none;border-bottom:1px solid var(--line);color:var(--ink);padding:19px 6px;min-height:64px;
 font-family:var(--body);transition:padding-left .25s,background .25s}
@@ -116,6 +116,13 @@ font-family:var(--body);transition:padding-left .25s,background .25s}
 .roomList .t{font-family:var(--disp);font-size:22px}
 .roomList .d{color:var(--ink2);font-size:13.5px;margin-left:auto;text-align:right}
 @media(max-width:560px){.roomList .d{display:none}}
+.versionsLink{display:flex;align-items:baseline;gap:18px;text-decoration:none;color:var(--ink);
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 6px;min-height:64px;transition:padding-left .25s,background .25s}
+.versionsLink:hover{padding-left:16px;background:rgba(245,158,46,.07)}
+.versionsLink .n{font-family:var(--mono);color:var(--haldi);font-size:12px;letter-spacing:.2em;white-space:nowrap}
+.versionsLink .t{font-family:var(--disp);font-size:22px}
+.versionsLink .d{color:var(--ink2);font-size:13.5px;margin-left:auto;text-align:right}
+@media(max-width:560px){.versionsLink .d{display:none}.versionsLink{gap:12px}.versionsLink .t{font-size:20px}}
 .dataSec{margin:0 0 32px}
 .dataSec h3{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--haldi);margin:0 0 12px;font-weight:600}
 .dataSec p,.dataSec li{color:#efe6d2;line-height:1.68;font-size:15.5px}
@@ -149,13 +156,15 @@ padding:8px 14px;background:rgba(255,244,224,.05)}
 <a class="primary" id="mailBtn" href="mailto:anishwanare@gmail.com">✉ anishwanare@gmail.com</a>
 <a href="https://github.com/Anishwanare" target="_blank" rel="noopener">GITHUB ↗</a>
 <a href="https://www.linkedin.com/in/anish-wanare/" target="_blank" rel="noopener">LINKEDIN ↗</a>
-<span class="ph" title="Placeholder — resume link to be added">RESUME (PLACEHOLDER)</span></nav>
+<span class="ph" title="Placeholder — resume link to be added">RESUME (PLACEHOLDER)</span>
+<a href="/versions/">↺ PURANE VERSIONS</a></nav>
 <div id="finalLine">Ghar aapne dekh liya. <em>Deewaron ke peeche ka kaam mera hai.</em></div>
 <div id="progress" aria-hidden="true"></div>
 <div class="overlay" id="menu" role="dialog" aria-label="Room index"><div class="wrap">
 <button class="closeBtn" data-close="menu" type="button">BAND KARO ✕</button>
 <h2>Ghar ka naksha</h2>
 <p class="sub">Gali se bagiche, aangan se terrace — scroll karke poora ghar ghoomo, ya seedha kisi jagah jao. Jaldi hai to list view me poora data ek saath mil jayega.</p>
+<a class="versionsLink" href="/versions/"><span class="n">↺ PURANE</span><span class="t">Purane versions — safar dekho</span><span class="d">doomsday se is ghar tak, har version ↗</span></a>
 <div class="roomList" id="roomList"></div></div></div>
 <div class="overlay" id="listView" role="dialog" aria-label="All information as a list"><div class="wrap">
 <button class="closeBtn" data-close="listView" type="button">BAND KARO ✕</button>
