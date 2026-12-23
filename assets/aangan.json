@@ -1,0 +1,14 @@
+{
+  "zone": "aangan",
+  "file": "aangan.glb",
+  "bytes": 533364,
+  "triangles": 21248,
+  "objects": 24,
+  "animatedNodes": [
+    "ANIM_clothes",
+    "ANIM_door_study",
+    "LIGHT_diyas",
+    "LIGHT_string"
+  ],
+  "notes": "Open-sky blue-dark courtyard; tulsi hero centre (0,0.55), balcony back-left z2.52, study door back-right. ANIM_clothes pivot (0,-0.1,3.3) sway small rotation; ANIM_door_study hinge pivot at left jamb x=1.58, rotate about vertical (glTF Y) to open inward, warm glow panel behind. LIGHT_string = 22 emissive bulbs (wire static), LIGHT_diyas = flames; toggle emission/visibility. Suggested three.js labels: none needed in-world; optional small label near study door (2.05,2.6,2.35 Blender coords). Entry from -Y."
+}

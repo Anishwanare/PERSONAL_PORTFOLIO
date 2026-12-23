@@ -1,4 +1,5 @@
 # Anish Wanare — Portfolio
 
-Deewaron ke peeche — scroll to travel through Anish's house; the work behind the walls is his. Built with Three.js.
+Deewaron ke peeche — a Blender-modelled house you scroll through: gali, bagicha, aangan, study ke peeche chalta system. Built with Blender (baked light) + Three.js.
 Live: https://anishwanare.netlify.app
+Purane versions: https://anishwanare.netlify.app/versions/

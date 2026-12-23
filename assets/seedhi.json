@@ -1,0 +1,13 @@
+{
+  "zone": "seedhi",
+  "file": "seedhi.glb",
+  "bytes": 303536,
+  "triangles": 14336,
+  "objects": 24,
+  "animatedNodes": [
+    "ANIM_gear1",
+    "ANIM_gear2",
+    "ANIM_gear3"
+  ],
+  "notes": "Diagonal staircase front-left bottom to back-right landing (14 plain risers, teak treads; years via three.js labels on riser fronts along the diagonal). ANIM_gear1/2/3 brass at bottom-left facing entry, pivots at gear centres, rotate about facing axis (glTF Z) in opposite directions/speeds. Back-wall continuous drawing: chalk gear motifs bottom-left morph via rising line into cyan node graph then architecture rectangles+arrows top-right (static merged by material). Warm light baked low-left, cyan baked top-right. Entry from -Y."
+}

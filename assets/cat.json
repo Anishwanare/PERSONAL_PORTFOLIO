@@ -1,0 +1,19 @@
+{
+  "zone": "cat",
+  "file": "cat.glb",
+  "bytes": 157632,
+  "triangles": 7620,
+  "objects": 9,
+  "animatedNodes": [
+    "body",
+    "head",
+    "tail",
+    "legFL",
+    "legFR",
+    "legBL",
+    "legBR",
+    "earL",
+    "earR"
+  ],
+  "notes": "Persian-ish fluffy cream cat, standing neutral, faces -Y in Blender (+Z in glTF, toward visitor entry); rotate glTF Y to lead direction. ~0.55m nose-to-tailbase incl plume height 0.83m, body length ~0.48m. Pivots: head at neck, tail at base, legs at shoulder/hip top z=0.30, ears at ear base; cat's left = +X (legFL/earL at +X). Animate leg swing about glTF X, tail sway Y/X, head bob, ear twitch. Teal collar + brass bell merged into body; eyes/nose/whiskers merged into head."
+}
