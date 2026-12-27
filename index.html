@@ -1,52 +1,51 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anish Wanare — Portfolio</title><meta name="description" content="Anish Wanare, backend-focused Full Stack Developer. NestJS, Node.js, PostgreSQL, React.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,600;1,800&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22black%22/><text x=%2250%22 y=%2268%22 font-size=%2262%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22900%22>A</text></svg>"><title>Anish Wanare — Portfolio</title><meta name="description" content="Anish Wanare, backend-focused Full Stack Developer. NestJS, Node.js, PostgreSQL, React.">
+<style>@font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Archivo;src:url(assets/fonts/archivo-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}@font-face{font-family:"Playfair Display";src:url(assets/fonts/playfair-italic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}</style>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:#000;color:#eee;font-family:Archivo,Arial,sans-serif;overflow-x:hidden}
 ::selection{background:#ff3b1f;color:#fff}a{color:inherit;text-decoration:none}
-.silver{background:linear-gradient(180deg,#fff 15%,#cfd6e4 45%,#7d879c 72%,#e8edf7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.silver{background:linear-gradient(180deg,#fff 20%,#eef1f6 48%,#b9c0cf 74%,#f4f6fa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);opacity:0;transition:opacity .8s}
-body.ready header{opacity:1}.logo{font-weight:900;letter-spacing:.14em;font-size:12px}
-nav{display:flex;gap:26px;font-size:10px;font-weight:800;letter-spacing:.18em}
+body.ready header{opacity:1}.logo{font-weight:900;letter-spacing:.02em;font-size:12px}
+nav{display:flex;gap:26px;font-size:10px;font-weight:800;letter-spacing:.08em}
 nav a{padding:4px 0;color:#ddd;position:relative}nav a.active{color:#fff}nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#ff2a1a}
 /* INTRO */
 #intro{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;transition:opacity .7s}
 #intro.gone{opacity:0;pointer-events:none}
 #introDot{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 40px 18px rgba(200,215,255,.55);position:absolute;transition:all .5s}
-#introWord{display:flex;font-weight:900;font-size:clamp(44px,10vw,150px);letter-spacing:-.02em;perspective:700px}
+#introWord{display:flex;font-weight:900;font-size:clamp(64px,15vw,230px);letter-spacing:-.02em;perspective:700px;text-shadow:0 0 60px rgba(190,205,235,.35)}
 #introWord span{display:inline-block;transform:rotateX(90deg) translateY(30px);opacity:0;transition:transform .55s cubic-bezier(.2,1.4,.3,1),opacity .3s}
 #introWord span.in{transform:none;opacity:1}
 #introWord span.out{transform:rotateX(-90deg) translateY(-24px);opacity:0}
 /* HERO */
 #home{min-height:100svh;position:relative;overflow:hidden}
 #particles{position:absolute;inset:0;width:100%;height:100%}
-.heroText{position:absolute;left:4vw;bottom:9vh;z-index:3;opacity:0;transform:translateY(26px);transition:all 1s .1s}
+.heroText{position:absolute;left:4vw;right:4vw;bottom:6.5vh;z-index:3;opacity:0;transform:translateY(26px);transition:all 1s .1s}
 body.ready .heroText{opacity:1;transform:none}
-.heroText h1{font-size:clamp(50px,13.6vw,215px);line-height:.88;font-weight:900;letter-spacing:-.025em}
-.role{font-style:italic;font-weight:600;font-size:clamp(15px,2vw,24px);margin-top:14px;color:#f2f2f2}
-.scrollHint{position:absolute;right:4vw;bottom:9vh;font-size:10px;letter-spacing:.3em;color:#888;writing-mode:vertical-rl;z-index:3}
+.heroText h1{font-size:12.9vw;line-height:.9;font-weight:900;letter-spacing:-.015em;white-space:nowrap}
+.role{font-style:italic;font-weight:600;font-size:clamp(12px,1.15vw,17px);margin-top:10px;color:#e8e8e8}
 section{padding:16vh 4vw;position:relative}
 .kicker{font-size:11px;letter-spacing:.35em;color:#999;font-weight:800;margin-bottom:22px}
 .reveal{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.vis{opacity:1;transform:none}
 /* ABOUT */
 .aboutGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:start}
-.big{font-size:clamp(64px,11vw,170px);font-weight:900;line-height:.9;letter-spacing:-.03em}
-.card{background:#0b0b0d;border:1px solid #1d1d22;border-radius:14px;padding:34px;font-size:clamp(16px,1.5vw,20px);line-height:1.65;color:#cfcfd6}
-.card b{color:#fff}.stats{display:flex;gap:38px;margin-top:28px;flex-wrap:wrap}.stats div b{display:block;font-size:30px;color:#fff}.stats span{font-size:11px;letter-spacing:.15em;color:#888}
-.stackTitle{margin-top:12vh;font-size:clamp(30px,5vw,64px);font-weight:900}
-.stackGrid{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 26px;color:#8b8b94;font-size:14px;font-weight:600}
+.big{font-size:clamp(84px,14.5vw,220px);font-weight:900;line-height:.9;letter-spacing:-.03em}
+.card{background:#0b0b0d;border:1px solid #1d1d22;border-radius:14px;padding:28px;font-size:clamp(14px,1.15vw,17px);line-height:1.7;color:#cfcfd6}
+.card b{color:#fff}.stats{display:flex;gap:30px;margin-top:22px;flex-wrap:wrap}.stats div b{display:block;font-size:21px;color:#fff}.stats span{font-size:10px;letter-spacing:.15em;color:#888}
+.stackTitle{margin-top:12vh;font-size:11px;letter-spacing:.35em;color:#999;font-weight:800}
+.stackGrid{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px 20px;color:#7d7d88;font-size:12.5px;font-weight:600}
 .stackGrid span{transition:color .3s}.stackGrid span:hover{color:#fff}
 /* SERVICES */
-#services h2{text-align:right;font-size:clamp(46px,9vw,140px);font-weight:900;line-height:.92;letter-spacing:-.02em}
-.svc{margin-top:8vh;border-top:1px solid #222}
-.svc a{display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:center;padding:30px 6px;border-bottom:1px solid #222;transition:background .3s,padding .3s}
+#services h2{text-align:right;font-size:7.6vw;font-weight:900;line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+.svc{margin-top:5vh;border-top:1px solid #222}
+.svc a{display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:center;padding:19px 6px;border-bottom:1px solid #222;transition:background .3s,padding .3s}
 .svc a:hover{background:#0a0a0c;padding-left:20px}
-.svc .num{color:#777;font-weight:800}.svc h3{font-size:clamp(20px,3.4vw,44px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
-.svc p{color:#999;margin-top:6px;max-width:640px;line-height:1.5}.arrow{color:#ff2a1a;font-size:30px}
+.svc .num{color:#777;font-weight:800}.svc h3{font-size:clamp(17px,2.3vw,33px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.svc p{color:#999;margin-top:4px;font-size:14px;max-width:640px;line-height:1.5}.arrow{color:#ff2a1a;font-size:30px}
 /* PROJECTS */
-#projects h2{font-size:clamp(44px,8.5vw,132px);font-weight:900;line-height:.92}
+#projects h2{font-size:6.15vw;font-weight:900;line-height:.95;white-space:nowrap;letter-spacing:-.02em}
 .proj{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;margin-top:12vh}
 .proj:nth-child(even of .proj){direction:rtl}.proj:nth-child(even of .proj)>*{direction:ltr}
 .mock{aspect-ratio:16/10;border-radius:12px;border:1px solid #23232a;background:linear-gradient(145deg,#15151c,#050507);position:relative;overflow:hidden;transition:transform .5s}
@@ -57,15 +56,29 @@ section{padding:16vh 4vw;position:relative}
 .mock .lines{position:absolute;left:8%;top:24%;right:8%}.mock .lines i{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.16);margin:13px 0}
 .mock .lines i:nth-child(1){width:52%;background:rgba(255,255,255,.55);height:15px}.mock .lines i:nth-child(2){width:82%}.mock .lines i:nth-child(3){width:66%}.mock .lines i:nth-child(4){width:38%;background:#ff5a1f}
 .mock .tag{position:absolute;right:14px;bottom:12px;font-size:10px;letter-spacing:.2em;color:#999}
-.proj h3{font-size:clamp(34px,5vw,72px);font-weight:900;line-height:.95;text-transform:uppercase}
+.mock .ui{position:absolute;inset:34px 0 0;display:grid;grid-template-columns:64px 1fr;font-size:9px;color:#9aa0ae}
+.mock .side{border-right:1px solid rgba(255,255,255,.07);padding:14px 10px;display:flex;flex-direction:column;gap:11px}
+.mock .side i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}
+.mock .side i.on{background:var(--acc)}
+.mock .main{padding:16px 18px;overflow:hidden}
+.mock .mtitle{font-size:13px;font-weight:800;color:#fff;letter-spacing:.04em}
+.mock .msub{color:#7c828f;margin:3px 0 13px}
+.mock .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}
+.mock .kpi{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:9px 11px}
+.mock .kpi b{display:block;font-size:15px;color:#fff}.mock .kpi span{color:#7c828f}
+.mock .chart{display:flex;align-items:flex-end;gap:5px;height:64px;margin-bottom:13px}
+.mock .chart i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--acc),rgba(255,255,255,.08))}
+.mock .row{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-top:1px solid rgba(255,255,255,.06)}
+.mock .row b{color:#e6e9f0;font-weight:600}.mock .pill2{color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:1px 8px;font-size:8px}
+.proj h3{font-size:clamp(30px,4.2vw,60px);font-weight:900;line-height:.95;text-transform:uppercase}
 .proj h3 em{font-family:"Playfair Display",serif;text-transform:none;font-weight:700}
 .proj p{color:#a8a8b2;line-height:1.65;margin:18px 0;font-size:16px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{border:1px solid #2a2a32;border-radius:99px;padding:6px 13px;font-size:12px;color:#ccc}
 .plink{display:inline-block;margin-top:20px;font-size:12px;letter-spacing:.2em;font-weight:800;color:#888}.plink b{color:#ff5a1f}
 /* PLAY */
-#play{text-align:center}.playHead{font-size:clamp(30px,5.5vw,76px);font-weight:900;letter-spacing:-.01em}
+#play{text-align:center}.playHead{font-size:clamp(34px,6vw,84px);font-weight:900;letter-spacing:-.01em}
 .playSub{color:#999;margin:14px auto 34px;max-width:560px;line-height:1.6}
-#gameWrap{max-width:980px;margin:auto;border:1px solid #222;border-radius:14px;background:#050506;position:relative;overflow:hidden}
+#gameWrap{max-width:1180px;margin:auto;border:1px solid #222;border-radius:14px;background:#050506;position:relative;overflow:hidden}
 #game{width:100%;display:block;touch-action:none;cursor:pointer}
 .gameLabel{position:absolute;top:14px;font-size:10px;letter-spacing:.3em;color:#888;font-weight:800}
 #autoLabel{left:16px}#playLabel{right:16px;color:#ff5a1f}
@@ -79,15 +92,15 @@ section{padding:16vh 4vw;position:relative}
 .btns{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
 .btn{background:#ff5a1f;color:#fff;font-weight:800;padding:16px 28px;border-radius:99px;border:0;cursor:pointer;font-family:inherit;font-size:15px;transition:transform .25s}
 .btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;border:1px solid #333;color:#eee}
-.infoCard{background:#0b0b0d;border:1px solid #1d1d22;border-radius:14px;padding:32px}
-.infoCard div{padding:16px 0;border-bottom:1px solid #1c1c21}.infoCard div:last-child{border:0}
+.infoCard{background:#0b0b0d;border:1px solid #1d1d22;border-radius:14px;padding:24px 28px;align-self:start}
+.infoCard div{padding:12px 0;border-bottom:1px solid #1c1c21}.infoCard div:last-child{border:0}
 .infoCard span{font-size:10px;letter-spacing:.3em;color:#888;font-weight:800;display:block;margin-bottom:7px}
 .infoCard b{font-size:18px;word-break:break-all}
 footer{padding:34px 4vw;border-top:1px solid #1a1a1f;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#777;font-size:13px}
 footer a{margin-left:20px;color:#bbb;font-weight:700}
 @media(max-width:820px){.logo{font-size:10px}nav{gap:11px;font-size:9px}nav a:nth-child(2),nav a:nth-child(3){display:none}
 .aboutGrid,.proj,.contactGrid{grid-template-columns:1fr}.proj{margin-top:9vh}
-.heroText{bottom:12vh}.scrollHint{display:none}section{padding:12vh 5vw}}
+.heroText{bottom:13vh}.heroText h1{font-size:12.7vw}section{padding:12vh 5vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <div id="intro"><div id="introDot"></div><div id="introWord" class="silver"></div></div>
@@ -96,20 +109,20 @@ footer a{margin-left:20px;color:#bbb;font-weight:700}
 
 <section id="home" style="padding:0"><canvas id="particles"></canvas>
 <div class="heroText"><h1 class="silver">PORTFOLIO</h1><div class="role">Full Stack Developer</div></div>
-<div class="scrollHint">SCROLL</div></section>
+</section>
 
 <section id="about"><div class="kicker reveal">ABOUT ME</div>
 <div class="aboutGrid"><h2 class="big silver reveal">Intro</h2>
 <div class="card reveal">Mechanical mind. Software hands. I am <b>Anish Wanare</b>, a backend-focused Full Stack Developer in Ahmedabad building systems with <b>NestJS, Node.js and PostgreSQL</b>, and interfaces with <b>React</b>. JWT authentication, role-based access, WebSocket session management, PostgreSQL full-text search and Stripe split payments — the work behind the walls, done properly.
 <div class="stats"><div><b>8.56</b><span>BTECH CGPA · VIIT PUNE</span></div><div><b>200+</b><span>DSA PROBLEMS</span></div><div><b>3</b><span>PRODUCT DOMAINS</span></div></div>
-<p style="margin-top:22px"><a class="btn ghost" href="assets/Anish-Wanare-Resume.pdf" download>Download resume</a></p></div></div>
-<h3 class="stackTitle silver reveal">THE STACK</h3><div class="stackGrid reveal" id="stack"></div></section>
+</div></div>
+<h3 class="stackTitle reveal">THE STACK</h3><div class="stackGrid reveal" id="stack"></div></section>
 
 <section id="services"><div class="kicker reveal" style="text-align:right">SERVICES</div>
-<h2 class="silver reveal">WHAT WE<br>CAN DO</h2><div class="svc" id="svc"></div></section>
+<h2 class="silver reveal">WHAT WE CAN DO</h2><div class="svc" id="svc"></div></section>
 
 <section id="projects"><div class="kicker reveal">SELECTED WORK</div>
-<h2 class="silver reveal">FEATURED<br>ENGINEERING</h2><div id="projList"></div></section>
+<h2 class="silver reveal">FEATURED ENGINEERING</h2><div id="projList"></div></section>
 
 <section id="play"><div class="kicker reveal">PLAY</div>
 <h2 class="playHead silver reveal">BREAK IT IF YOU CAN</h2>
@@ -150,8 +163,25 @@ const projects=[
 ["QUIZ APP","<em>Full Stack</em>","Complete quiz application — questions, scoring and state management with Redux across a MERN stack.",["React","Redux","Express"]],
 ["GITHUB","<em>Data Analysis</em>","GitHub OAuth integration visualising repository and collaboration data, containerised with Docker.",["OAuth","Node.js","Docker"]],
 ["MESA","<em>Association Website</em>","Led development and maintenance of the Mechanical Engineering Student Association website as Web Development Head.",["Leadership","Web"]]];
-$('#projList').innerHTML=projects.map(p=>`<article class="proj reveal">
-<div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="lines"><i></i><i></i><i></i><i></i></div><span class="tag">CONCEPT VISUAL</span></div>
+const mockData=[
+["#5b8cff","Candidate pipeline","Recruiter workspace",[["Jobs live","128"],["Candidates","4,209"],["Search","FTS"]],[["Backend Developer — Ahmedabad","Shortlisted"],["NestJS Engineer — Remote","Interview"],["Full Stack — Pune","Applied"]]],
+["#ff5a1f","Split payments","Settlements & reconciliation",[["Collected","₹2.4L"],["Settled","98.2%"],["Pending","₹18k"]],[["Court booking #1042","Split done"],["Coach payout","Settled"],["Refund webhook","Handled"]]],
+["#37e08b","Cargo tracking","Supplier operations",[["Shipments","342"],["In transit","87"],["Delivered","255"]],[["OCL-2291 · Mundra → Ahmedabad","In transit"],["OCL-2284 · Supplier verified","Delivered"],["OCL-2277 · Customs","Cleared"]]],
+["#ffd166","Live auction","Real-time bidding room",[["Live bids","1,284"],["Watchers","392"],["Ends in","04:12"]],[["Vintage camera lot","₹18,400"],["Signed jersey","₹9,750"],["Rare coin set","₹42,000"]]],
+["#b388ff","Job portal","Applications dashboard",[["Open roles","86"],["Applied","214"],["Saved","31"]],[["Backend Developer","Applied"],["MERN Stack","Saved"],["NestJS Engineer","Interview"]]],
+["#4dd0e1","Quiz arena","Scores & streaks",[["Players","1,024"],["Avg score","78%"],["Streak","12"]],[["JavaScript round","9/10"],["Node.js round","8/10"],["React round","10/10"]]],
+["#8bc34a","Repo insights","Collaboration graph",[["Repos","47"],["Commits","3,912"],["PRs","268"]],[["nirvana-gym-backend","Active"],["personal-portfolio","Active"],["quiz-app","Stable"]]],
+["#ff8a65","MESA website","Association hub",[["Members","640"],["Events","18"],["Visits","12k"]],[["Tech fest 2023","Published"],["Workshops","Live"],["Team page","Updated"]]]];
+function mockHTML(i){const m=mockData[i];const bars=[38,55,44,70,58,84,66,95,74,88,62,100];
+return `<div class="mock" style="--acc:${m[0]}"><div class="bar"><i></i><i></i><i></i></div>
+<div class="ui"><div class="side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="main"><div class="mtitle">${m[1]}</div><div class="msub">${m[2]}</div>
+<div class="kpis">${m[3].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>
+<div class="chart">${bars.map(h=>`<i style="height:${h}%"></i>`).join('')}</div>
+${m[4].map(r=>`<div class="row"><b>${r[0]}</b><span class="pill2">${r[1]}</span></div>`).join('')}
+</div></div><span class="tag">CONCEPT VISUAL</span></div>`}
+$('#projList').innerHTML=projects.map((p,i)=>`<article class="proj reveal">
+${mockHTML(i)}
 <div><h3>${p[0]} ${p[1]}</h3><p>${p[2]}</p><div class="chips">${p[3].map(c=>`<span>${c}</span>`).join('')}</div>
 <span class="plink"><b>●</b> LIVE LINK JALD — PLACEHOLDER</span></div></article>`).join('');
 /* INTRO: dot -> ANISH -> PORTFOLIO */
@@ -162,10 +192,10 @@ function lettersOut(step=55){[...word.children].forEach((s,i)=>setTimeout(()=>s.
 let introDone=false;
 function finishIntro(){if(introDone)return;introDone=true;intro.classList.add('gone');document.body.classList.add('ready');startParticles();setTimeout(()=>intro.remove(),900)}
 if(reduced){finishIntro()}else{
- setTimeout(()=>{dot.style.opacity=0;setWord('ANISH');lettersIn(130)},750);
- setTimeout(()=>lettersOut(60),2400);
- setTimeout(()=>{setWord('PORTFOLIO');lettersIn(85)},2950);
- setTimeout(finishIntro,4700);
+ setTimeout(()=>{dot.style.opacity=0;setWord('ANISH');lettersIn(170)},900);
+ setTimeout(()=>lettersOut(70),3400);
+ setTimeout(()=>{word.style.fontSize='clamp(40px,9.5vw,150px)';setWord('PORTFOLIO');lettersIn(110)},4050);
+ setTimeout(finishIntro,6800);
  intro.addEventListener('click',finishIntro);
 }
 /* PARTICLE PORTRAIT */
@@ -173,18 +203,24 @@ const cv=$('#particles'),ctx=cv.getContext('2d');let parts=[],mouse={x:-999,y:-9
 function sizeCanvas(){const r=cv.parentElement.getBoundingClientRect();cv.width=r.width;cv.height=r.height}
 function buildParticles(img){
  sizeCanvas();const W=cv.width,H=cv.height,mobile=W<700;
- const targetH=H*(mobile?.74:.92),targetW=targetH*(img.width/img.height);
- const ox=(W-targetW)/2+(mobile?0:W*.07),oy=mobile?H*.07:H*.02;
- const off=document.createElement('canvas');const cols=mobile?110:170,rows=Math.round(cols*img.height/img.width);
+ const targetH=mobile?H*.63:H*.94,targetW=targetH*(img.width/img.height);
+ const ox=(W-targetW)/2,oy=mobile?H*.115:-H*.015;
+ const off=document.createElement('canvas');const cols=mobile?150:230,rows=Math.round(cols*img.height/img.width);
  off.width=cols;off.height=rows;const octx=off.getContext('2d');octx.drawImage(img,0,0,cols,rows);
  const data=octx.getImageData(0,0,cols,rows).data;parts=[];
  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=(y*cols+x)*4;let lum=data[i]/255;
-  const fx=x/cols-.5,fy=y/rows-.42;lum=Math.pow(lum,.68)*Math.max(0,1.12-Math.hypot(fx*1.25,fy*1.25)*1.55);if(lum>.20&&Math.random()<lum+.2)parts.push({tx:ox+x/cols*targetW,ty:oy+y/rows*targetH,
-   x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,r:.7+lum*1.7,a:.25+lum*.75,ph:Math.random()*6.28});}
- if(parts.length>9000)parts=parts.filter((_,i)=>i%2===0);
+  if(lum>.10)parts.push({tx:ox+x/cols*targetW,ty:oy+y/rows*targetH,
+   x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,r:.55+lum*1.25,a:.30+lum*.70,ph:Math.random()*6.28});}
+ /* spotlight grain above head, like reel */
+ const gx=W/2,gy=mobile?H*.10:H*.06;
+ for(let i=0;i<(mobile?260:520);i++){const a=Math.random()*6.28,d=Math.pow(Math.random(),.6);
+  const px=gx+Math.cos(a)*d*W*(mobile?.42:.30),py=gy+Math.sin(a)*d*H*.16;
+  if(py<4)continue;
+  parts.push({tx:px,ty:py,x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,
+   r:.5+Math.random()*.8,a:.10+Math.random()*.30*(1-d),ph:Math.random()*6.28});}
 }
 function startParticles(){if(pRunning)return;pRunning=true;const img=new Image();
- img.onload=()=>{buildParticles(img);requestAnimationFrame(tick)};img.src='assets/anish-bw.jpg';
+ img.onload=()=>{buildParticles(img);requestAnimationFrame(tick)};img.src='assets/anish-mask.jpg';
  addEventListener('resize',()=>{if(img.complete)buildParticles(img)});}
 function tick(t){requestAnimationFrame(tick);if(!heroVisible)return;
  ctx.clearRect(0,0,cv.width,cv.height);const scroll=scrollY;
@@ -211,12 +247,12 @@ $('#copyBtn').onclick=async e=>{try{await navigator.clipboard.writeText('anishwa
  setTimeout(()=>e.target.textContent='Copy email',2200)};
 /* BREAKOUT DOT GAME */
 const g=$('#game'),gctx=g.getContext('2d');let dots=[],ball,paddle,auto=true,gameOn=false,GW,GH;
-function buildGame(){const w=g.parentElement.clientWidth;GW=g.width=w;GH=g.height=Math.round(w*.52);
+function buildGame(){const w=g.parentElement.clientWidth;GW=g.width=w;GH=g.height=Math.round(w*.56);
  const off=document.createElement('canvas');off.width=GW;off.height=GH;const o=off.getContext('2d');
- o.fillStyle='#fff';o.textAlign='center';o.font=`900 ${GW*.105}px Archivo, Arial`;
+ o.fillStyle='#fff';o.textAlign='center';o.font=`900 ${GW*.125}px Archivo, Arial`;
  o.fillText('CODE THAT',GW/2,GH*.34);o.fillText('SHIPS',GW/2,GH*.56);
- const d=o.getImageData(0,0,GW,GH).data,step=GW<600?7:9;dots=[];
- for(let y=0;y<GH;y+=step)for(let x=0;x<GW;x+=step)if(d[(y*GW+x)*4+3]>120)dots.push({x,y,r:step*.32,alive:true});
+ const d=o.getImageData(0,0,GW,GH).data,step=GW<600?6:7;dots=[];
+ for(let y=0;y<GH;y+=step)for(let x=0;x<GW;x+=step)if(d[(y*GW+x)*4+3]>120)dots.push({x,y,r:step*.36,alive:true});
  ball={x:GW/2,y:GH*.72,vx:3.4,vy:-3.8,r:5};paddle={x:GW/2,w:Math.max(74,GW*.13),h:7};}
 function gameTick(){requestAnimationFrame(gameTick);if(!gameOn)return;
  gctx.clearRect(0,0,GW,GH);
