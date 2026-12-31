@@ -1,0 +1,28 @@
+{
+  "zone": "workshop",
+  "file": "workshop.glb",
+  "bytes": 862100,
+  "triangles": 37892,
+  "objects": 42,
+  "animatedNodes": [
+    "ANIM_gavel",
+    "ANIM_heatmap",
+    "ANIM_jobcard",
+    "ANIM_quizopt1",
+    "ANIM_quizopt2",
+    "ANIM_quizopt3",
+    "ANIM_quizopt4",
+    "ANIM_quiztimer",
+    "SCREEN_bid1",
+    "SCREEN_bid2",
+    "SCREEN_bid3",
+    "SCREEN_mesa",
+    "SCREEN_quiz",
+    "XRAY_bidsxpert",
+    "XRAY_github",
+    "XRAY_jobportal",
+    "XRAY_mesa",
+    "XRAY_quiz"
+  ],
+  "notes": "Dark workshop, 5 tables gentle arc (centre closest), spot pool per table baked into vertex colours. Left->right: Bidsxpert (ANIM_gavel pivot=grip end, SCREEN_bid1..3), Job Portal (ANIM_jobcard top card + tray), Quiz centre (SCREEN_quiz, ANIM_quizopt1..4 press buttons, ANIM_quiztimer ring pivot=ring centre, stand included), GitHub (ANIM_heatmap merged 65 cubes pivot=board base, pulse emissive/scale), MESA (SCREEN_mesa browser+banner). XRAY_bidsxpert/jobportal/quiz/github/mesa: translucent 3-layer stacks above each table, pivot at stack base centre, visible in GLB - three.js hides/reveals. Brass blank name plates on each table front edge centre (local z~0.74, front edge) for three.js text labels; project link labels also three.js side. Entry from -Y looking +Y (glTF +Z looking -Z). No employer/salary/phone/prices."
+}

@@ -1,0 +1,16 @@
+{
+  "zone": "studio",
+  "file": "studio.glb",
+  "bytes": 357076,
+  "triangles": 16608,
+  "objects": 27,
+  "animatedNodes": [
+    "ANIM_bp_api",
+    "ANIM_bp_auto",
+    "ANIM_bp_rag",
+    "ANIM_bp_web",
+    "ANIM_lamp",
+    "LIGHT_lamp"
+  ],
+  "notes": "Drafting table hero, 4 blueprint sheets (#16325C) left-to-right API/Web/Automation/RAG with white/cyan/haldi line tubes; suggested three.js labels above each sheet at x=-1.32,-0.44,0.44,1.32 (Blender), z~2.35. ANIM_bp_api pipes / ANIM_bp_web screens / ANIM_bp_auto conveyor / ANIM_bp_rag docs+arrow: origins at base centre above each sheet, rise+scale+slow rotate. ANIM_lamp pivot at lamp base (2.42,-0.25,0.82), LIGHT_lamp bulb parented to it. Entry from -Y."
+}

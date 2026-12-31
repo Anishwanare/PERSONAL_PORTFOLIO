@@ -1,0 +1,18 @@
+{
+  "zone": "exterior",
+  "file": "exterior.glb",
+  "bytes": 1074692,
+  "triangles": 54752,
+  "objects": 36,
+  "animatedNodes": [
+    "ANIM_gate",
+    "ANIM_swing",
+    "ANIM_door",
+    "LIGHT_diyas",
+    "LIGHT_windows",
+    "LIGHT_street",
+    "WIRE_pole",
+    "WIRE_cable"
+  ],
+  "notes": "Entry from -Y (glTF +Z) looking +Y; lane y-9..-2, gate y=-2 hinge x=-0.92 (ANIM_gate origin at hinge, rotate glTF Y), garden pagdandi to porch steps y~4.2, facade y=6.3, nameplate ANISH WANARE centred on porch beam (0,4.2,3.05). ANIM_swing origin at jhoola top bar (2.8,1.6,2.28); ANIM_door hinge x=-0.55. WIRE_pole empty at pole top (-2.55,-4.65,5.7), WIRE_cable sagging dark wires pole->facade. LIGHT_diyas/LIGHT_windows/LIGHT_street emissive groups to toggle/pulse. Suggested three.js labels: none needed exterior; cat starts lane centre y~-7.5."
+}

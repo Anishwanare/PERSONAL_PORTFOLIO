@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anish Wanare — Deewaron ke peeche</title>
+<meta name="description" content="Anish Wanare, Full Stack Developer Ahmedabad. Scroll karo, billi ke peeche ghar ghumo — deewaron ke peeche ka kaam mera hai.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{font-family:Georgia,'Times New Roman',serif;background:#2A2150;color:#f5ead6;overflow-x:hidden}
+  #scroll{height:1400vh}
+  #stage{position:fixed;inset:0}
+  canvas{display:block}
+  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(10,6,26,.55) 100%);z-index:3}
+  #loader{position:fixed;inset:0;background:linear-gradient(180deg,#2A2150,#171130);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;transition:opacity .7s}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader h1{font-size:clamp(26px,6vw,42px);font-weight:400;letter-spacing:.03em}
+  #loader p{color:#cbb8e8;font-size:15px}
+  #bar{width:min(320px,80vw);height:4px;background:rgba(245,234,214,.18);border-radius:99px;overflow:hidden}
+  #barFill{height:100%;width:0;background:linear-gradient(90deg,#F59E2E,#2DD4BF);transition:width .3s}
+  #hud{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;gap:6px;align-items:flex-start;padding:14px 16px;pointer-events:none}
+  #roomLabel{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;background:rgba(18,12,38,.55);border:1px solid rgba(245,234,214,.22);padding:7px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+  .hudBtns{display:flex;gap:8px;pointer-events:auto}
+  button{font-family:inherit;cursor:pointer}
+  .pill{background:rgba(18,12,38,.62);color:#f5ead6;border:1px solid rgba(245,234,214,.3);border-radius:999px;padding:7px 10px;font-size:12px;white-space:nowrap;backdrop-filter:blur(4px)}
+  .pill:active{transform:scale(.97)}
+  #caption{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:10;text-align:center;pointer-events:none;padding:0 20px}
+  #caption .line{display:inline-block;background:rgba(14,9,32,.55);border-radius:12px;padding:9px 18px;font-size:clamp(15px,4vw,19px);line-height:1.45;backdrop-filter:blur(4px);max-width:640px}
+  #caption .hint{display:block;margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#ffd9a0;opacity:.85}
+  #chapter{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;text-align:center;padding:24px}
+  #chapter .no{font-family:ui-monospace,Menlo,monospace;letter-spacing:.4em;font-size:12px;color:#2DD4BF}
+  #chapter .ttl{font-size:clamp(34px,9vw,64px);font-weight:400;margin-top:10px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  #chapter .sub{margin-top:8px;color:#e8d9ff;font-size:clamp(14px,4vw,18px)}
+  #actions{position:fixed;left:0;right:0;bottom:calc(172px + env(safe-area-inset-bottom));z-index:11;display:flex;justify-content:center;gap:10px;pointer-events:none;padding:0 16px;flex-wrap:wrap}
+  .bigBtn{pointer-events:auto;background:linear-gradient(180deg,#ffb84d,#F59E2E);color:#2b1600;border:none;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:700;box-shadow:0 8px 30px rgba(245,158,46,.45);display:none}
+  .bigBtn.show{display:block}
+  .bigBtn:disabled{opacity:.55}
+  .bigBtn.teal{background:linear-gradient(180deg,#5eead4,#2DD4BF);color:#04231e;box-shadow:0 8px 30px rgba(45,212,191,.4)}
+  #reqPanel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(238px + env(safe-area-inset-bottom));z-index:11;background:rgba(6,24,22,.88);border:1px solid rgba(45,212,191,.5);border-radius:14px;padding:14px 18px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.7;color:#a7f3ea;display:none;max-width:min(92vw,460px);white-space:pre-wrap}
+  #reqPanel.show{display:block}
+  #contactBar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:12;display:none;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px}
+  #contactBar.show{display:flex}
+  #contactBar a{background:rgba(18,12,38,.78);color:#f5ead6;border:1px solid rgba(245,234,214,.35);border-radius:999px;padding:11px 18px;font-size:14px;text-decoration:none;backdrop-filter:blur(4px)}
+  #contactBar a.main{background:#F59E2E;color:#2b1600;font-weight:700;border-color:#F59E2E}
+  #finalLine{position:fixed;left:0;right:0;bottom:calc(196px + env(safe-area-inset-bottom));z-index:10;text-align:center;font-size:clamp(18px,5vw,28px);padding:0 22px;opacity:0;pointer-events:none;text-shadow:0 3px 24px rgba(0,0,0,.8);line-height:1.5}
+  #menu,#listView{position:fixed;inset:0;z-index:40;background:#14102e;overflow-y:auto;padding:28px 20px 60px;display:none}
+  #menu.open,#listView.open{display:block}
+  #menu h2,#listView h2{font-size:28px;font-weight:400;margin-bottom:6px}
+  #menu .close,#listView .close{position:sticky;top:0;float:right}
+  #menu a.room{display:block;color:#f5ead6;text-decoration:none;font-size:19px;padding:15px 6px;border-bottom:1px solid rgba(245,234,214,.14)}
+  #menu a.room small{display:block;color:#b9a6dd;font-size:13px;margin-top:3px}
+  #menu a.versions{display:block;margin-top:22px;color:#ffd9a0;text-decoration:none;font-size:17px;border:1px solid rgba(245,158,46,.5);border-radius:14px;padding:16px}
+  #listView .wrap{max-width:720px;margin:0 auto}
+  #listView h3{color:#2DD4BF;font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 10px}
+  #listView p,#listView li{line-height:1.75;color:#e9ddf7;font-size:15.5px}
+  #listView ul{padding-left:20px}
+  #listView a{color:#ffd9a0}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{border:1px solid rgba(45,212,191,.45);color:#a7f3ea;border-radius:999px;padding:5px 12px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+  #fallback{display:none;position:fixed;inset:0;z-index:60;background:#171130;overflow-y:auto;padding:32px 20px}
+  @media (prefers-reduced-motion:reduce){#loader{transition:none}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./assets/lib/three.module.min.js"}}
+</script>
+</head>
+<body>
+<div id="loader">
+  <div style="font-size:34px">🐾</div>
+  <h1>Deewaron ke peeche</h1>
+  <p>Ghar taiyaar ho raha hai… billi darwaze par hai.</p>
+  <div id="bar"><div id="barFill"></div></div>
+  <p id="loadPct" style="font-family:ui-monospace,monospace;font-size:12px">0%</p>
+</div>
+
+<div id="stage"></div>
+<div id="vignette"></div>
+
+<div id="hud">
+  <div id="roomLabel">Gali · Shaam</div>
+  <div class="hudBtns">
+    <button class="pill" id="menuBtn">Kamre</button>
+    <button class="pill" id="listBtn">Data</button>
+    <button class="pill" id="skipBtn">Contact →</button>
+  </div>
+</div>
+
+<div id="chapter"><div class="no"></div><div class="ttl"></div><div class="sub"></div></div>
+<div id="caption"><span class="line"></span><span class="hint"></span></div>
+
+<div id="reqPanel"></div>
+<div id="actions">
+  <button class="bigBtn" id="reqBtn">Request bhejo →</button>
+  <button class="bigBtn teal" id="xrayBtn">X-RAY ON</button>
+</div>
+
+<div id="finalLine">“Ghar aapne dekh liya.<br>Deewaron ke peeche ka kaam mera hai.”</div>
+
+<nav id="contactBar">
+  <a class="main" href="mailto:anishwanare@gmail.com">✉ Email karo</a>
+  <a href="https://github.com/Anishwanare" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://www.linkedin.com/in/anish-wanare/" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="#" onclick="return false" title="Resume link jald aa raha hai">Resume (jald)</a>
+  <a href="/versions/">↺ Purane versions</a>
+</nav>
+
+<div id="menu">
+  <button class="pill close" data-close="menu">Band karo ✕</button>
+  <h2>Kamre</h2>
+  <p style="color:#b9a6dd">Jahan jaana hai, seedha wahan.</p>
+  <div id="roomLinks"></div>
+  <a class="versions" href="/versions/">↺ Purane versions — safar dekho<br><small style="color:#cbb8e8">Doomsday se Deewaron ke peeche tak, saare purane roop</small></a>
+</div>
+
+<div id="listView"><div class="wrap">
+  <button class="pill close" data-close="listView">Band karo ✕</button>
+  <h2>Anish Wanare</h2>
+  <p>Full Stack Developer (backend-focused) · Ahmedabad, Gujarat · ~2 years experience.<br>
+  Full-time roles aur freelance projects ke liye uplabdh. Pehle baat, phir scope aur quote.</p>
+  <h3>Stack</h3>
+  <div class="chips" id="stackChips"></div>
+  <h3>Padhai</h3>
+  <p>BTech Mechanical Engineering — Vishwakarma Institute of Information Technology (VIIT), Pune · 2020–2024 · CGPA 8.56<br>
+  MESA — Web Development Head (2022–2023), website development lead kiya.</p>
+  <h3>Safar</h3>
+  <ul>
+    <li>2020–2024 — Mechanical engineering + coding ka safar, gears se code tak</li>
+    <li>2022–2023 — MESA Web Development Head</li>
+    <li>2025–ab tak — Full Stack Developer</li>
+  </ul>
+  <h3>Projects</h3>
+  <ul>
+    <li><b>Bidsxpert / Auction Platform</b> — real-time bidding Socket.io se; React + Node + Express + MongoDB + Tailwind; email + node-cron. <i>Live link: placeholder (jald)</i></li>
+    <li><b>Job Portal</b> — React, Supabase, Clerk auth, React Hook Form validation, modular structure. <i>Live link: placeholder (jald)</i></li>
+    <li><b>Quiz Application</b> — full-stack React / Node / Express / MongoDB / Redux / Tailwind. <i>Live link: placeholder (jald)</i></li>
+    <li><b>GitHub Data Analysis</b> — GitHub OAuth, repo/collaboration data visualisation; Node + React + MongoDB + Docker. <i>Live link: placeholder (jald)</i></li>
+    <li><b>MESA Website</b> — development lead, Web Development Head ke roop me pehchan mili. <i>Live link: placeholder (jald)</i></li>
+  </ul>
+  <h3>Services — tumhare liye kya bana sakta hoon</h3>
+  <ul>
+    <li>Backend &amp; API development — Node.js, NestJS, PostgreSQL/MongoDB</li>
+    <li>Full-stack web applications — React se database tak</li>
+    <li>Small-business automation — records, reminders, roz ka kaam aasan</li>
+    <li>AI / RAG integration — apne data se jawab dene wale features</li>
+  </ul>
+  <h3>Bhasha</h3>
+  <p>English · Hindi · Marathi</p>
+  <h3>Sampark</h3>
+  <p>Email: <a href="mailto:anishwanare@gmail.com">anishwanare@gmail.com</a><br>
+  GitHub: <a href="https://github.com/Anishwanare" target="_blank" rel="noopener">github.com/Anishwanare</a><br>
+  LinkedIn: <a href="https://www.linkedin.com/in/anish-wanare/" target="_blank" rel="noopener">linkedin.com/in/anish-wanare</a><br>
+  Resume: placeholder — email karo, bhej dunga.</p>
+  <p style="margin-top:26px"><a href="/versions/">↺ Purane versions dekho</a></p>
+</div></div>
+
+<div id="fallback"><div style="max-width:640px;margin:0 auto">
+  <h2 style="font-weight:400;font-size:30px">Anish Wanare</h2>
+  <p style="line-height:1.8;margin-top:14px">Full Stack Developer (backend-focused), Ahmedabad, ~2 years experience.<br>
+  Stack: Node.js, NestJS, Express.js, TypeScript, JavaScript, React, PostgreSQL, MongoDB, REST APIs, Socket.io, Docker, AWS, RAG, Git, Postman, Tailwind CSS, SQL.<br>
+  BTech Mechanical, VIIT Pune 2020–2024, CGPA 8.56. MESA Web Development Head.<br>
+  Projects: Bidsxpert, Job Portal, Quiz Application, GitHub Data Analysis, MESA Website.<br>
+  Services: Backend/APIs, full-stack web apps, small-business automation, AI/RAG.<br>
+  English · Hindi · Marathi<br>
+  <a href="mailto:anishwanare@gmail.com" style="color:#ffd9a0">anishwanare@gmail.com</a> ·
+  <a href="https://github.com/Anishwanare" style="color:#ffd9a0">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/anish-wanare/" style="color:#ffd9a0">LinkedIn</a></p>
+  <p style="margin-top:18px;color:#b9a6dd">Tumhare browser me 3D nahi chala, isliye ye seedhi list hai. Ghar ka safar dekhne ke liye doosra browser try karo.</p>
+</div></div>
+
+<div id="scroll"></div>
+<script type="module" src="./assets/app.js"></script>
+<a href="/versions/" style="position:fixed;left:14px;bottom:14px;z-index:99999;background:rgba(20,16,40,.88);color:#ffd9a0;padding:10px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;text-decoration:none;border:1px solid rgba(255,217,160,.5)">← Purane versions</a><a href="/" style="position:fixed;right:14px;bottom:14px;z-index:99999;background:rgba(20,16,40,.88);color:#a0f0e0;padding:10px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;text-decoration:none;border:1px solid rgba(160,240,224,.5)">Naya portfolio →</a></body>
+</html>

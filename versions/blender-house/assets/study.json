@@ -1,0 +1,20 @@
+{
+  "zone": "study",
+  "file": "study.glb",
+  "bytes": 316084,
+  "triangles": 14990,
+  "objects": 39,
+  "animatedNodes": [
+    "ANIM_switch",
+    "GLASS_wall",
+    "LIGHT_lamp",
+    "LIGHT_led",
+    "SCREEN_monitor",
+    "WIRE_node_database",
+    "WIRE_node_nestjs",
+    "WIRE_node_request",
+    "WIRE_node_response",
+    "WIRE_tubes"
+  ],
+  "notes": "GLASS_wall separate semi-transparent (alpha 0.10, excluded from bake); wiring behind it: WIRE_node_request/nestjs/database/response (pivots at node centres, glTF y=2.08, z=-3.0, x=-1.1/-0.2/0.7/1.6) + WIRE_tubes emissive teal (pulse emissive in three.js). Suggested three.js canvas labels above nodes at glTF (x, 2.42, -2.9): REQUEST / NESTJS / DATABASE / RESPONSE. SCREEN_monitor = both monitor screens + code bars (emissive). LIGHT_lamp desk-lamp bulb, LIGHT_led header/desk/shelf strips. ANIM_switch toggle on right pillar, pivot glTF (2.72,1.32,-2.55), rotate X to flip. shelf_books (17 spines + stacks) and sticky_notes are static merged groups. Blue-dark palette, monitor glow baked."
+}

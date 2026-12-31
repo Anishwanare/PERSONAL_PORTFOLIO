@@ -1,0 +1,14 @@
+{
+  "zone": "baithak",
+  "file": "baithak.glb",
+  "bytes": 473520,
+  "triangles": 23392,
+  "objects": 33,
+  "animatedNodes": [
+    "ANIM_fan",
+    "ANIM_steam",
+    "LIGHT_bulbs",
+    "LIGHT_window"
+  ],
+  "notes": "ANIM_fan pivot at fan axis (glTF 0,2.81,-0.4), rotate Y. ANIM_steam pivot at chai cup (glTF -0.38,0.56,-0.54), 4 small alpha-0.08 spheres, fade/rise in three.js. LIGHT_window = sunset window glow (left wall), LIGHT_bulbs = pendant+lamp+diya flames. Painted ANISH WANARE wall, BTech CGPA 8.56 degree + MESA frames are modelled text (decimated); no three.js labels needed. Orange toned down vs first build. Static geometry merged by material (static_*)."
+}

@@ -1,0 +1,14 @@
+{
+  "zone": "terrace",
+  "file": "terrace.glb",
+  "bytes": 668588,
+  "triangles": 29870,
+  "objects": 39,
+  "animatedNodes": [
+    "ANIM_plane",
+    "ANIM_postbox_door",
+    "LIGHT_city",
+    "LIGHT_diya"
+  ],
+  "notes": "Night terrace: parapet back+sides with pillars/finials, red postbox hero at (1.75,1.15) ANIM_postbox_door pivot=left hinge edge (rotate Y in three to open), blank brass plate + slot + envelope. LIGHT_diya = all diya flames merged (hero diya by postbox + parapet/entry diyas), toggle/pulse emissive. Clothesline left with 4 wavy cloths + pegs (static merged). City skyline silhouettes behind parapet, LIGHT_city = merged lit windows. Moon disc + craters + halo + stars on indigo sky backdrop plane at y=8.2. ANIM_plane paper dart pivot=centre, dotted trail static. Pots/plants, charpai bench, lantern, water tank. Entry from -Y looking +Y (glTF +Z looking -Z). Postbox plate text is three.js side."
+}

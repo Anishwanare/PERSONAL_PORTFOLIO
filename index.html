@@ -75,6 +75,18 @@ section{padding:16vh 4vw;position:relative}
 .proj p{color:#a8a8b2;line-height:1.65;margin:18px 0;font-size:16px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{border:1px solid #2a2a32;border-radius:99px;padding:6px 13px;font-size:12px;color:#ccc}
 .plink{display:inline-block;margin-top:20px;font-size:12px;letter-spacing:.2em;font-weight:800;color:#888}.plink b{color:#ff5a1f}
+/* THREE.JS WORLDS */
+#worlds h2{font-size:6.15vw;font-weight:900;line-height:.95;white-space:nowrap;letter-spacing:-.02em}
+.worldsSub{color:#999;margin:16px 0 0;max-width:620px;line-height:1.6}
+.worldGrid{margin-top:6vh;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.world{display:block;background:#0b0b0d;border:1px solid #1d1d22;border-radius:14px;padding:26px;transition:transform .35s,border-color .35s,background .35s}
+.world:hover{transform:translateY(-5px);border-color:#3a3a44;background:#0e0e11}
+.world .tag{display:inline-block;font-size:10px;letter-spacing:.25em;font-weight:800;color:#ff5a1f;border:1px solid rgba(255,90,31,.5);border-radius:99px;padding:4px 11px;margin-bottom:16px}
+.world h3{font-size:clamp(20px,2vw,27px);font-weight:900;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
+.world h3 em{font-family:"Playfair Display",serif;text-transform:none;font-weight:700}
+.world p{color:#a8a8b2;line-height:1.6;margin:12px 0 20px;font-size:14.5px}
+.world .open{font-size:12px;letter-spacing:.2em;font-weight:800;color:#eee}.world .open b{color:#ff2a1a}
+.worldsFoot{margin-top:26px;font-size:13px;color:#888}.worldsFoot a{color:#bbb;font-weight:700}
 /* PLAY */
 #play{text-align:center}.playHead{font-size:clamp(34px,6vw,84px);font-weight:900;letter-spacing:-.01em}
 .playSub{color:#999;margin:14px auto 34px;max-width:560px;line-height:1.6}
@@ -123,6 +135,20 @@ footer a{margin-left:20px;color:#bbb;font-weight:700}
 
 <section id="projects"><div class="kicker reveal">SELECTED WORK</div>
 <h2 class="silver reveal">FEATURED ENGINEERING</h2><div id="projList"></div></section>
+
+<section id="worlds"><div class="kicker reveal">EXPERIMENTS · EARLIER VERSIONS</div>
+<h2 class="silver reveal">THREE.JS WORLDS</h2>
+<p class="worldsSub reveal">Before this portfolio, I built whole worlds in Three.js — scroll-driven houses, a floating island, the end of the internet. Open any of them; each one still runs.</p>
+<div class="worldGrid">
+<a class="world reveal" href="/versions/blender-house/"><span class="tag">THREE.JS · BLENDER</span><h3>Blender <em>House</em></h3><p>Deewaron ke peeche — a full house modelled in Blender, baked light, a cat, one wire and a live request demo.</p><span class="open">OPEN <b>↗</b></span></a>
+<a class="world reveal" href="/versions/bagicha-aangan/"><span class="tag">THREE.JS</span><h3>Bagicha-Aangan <em>House</em></h3><p>The house becomes a real plot — gali, garden, courtyard, balcony — with the wire and request demo.</p><span class="open">OPEN <b>↗</b></span></a>
+<a class="world reveal" href="/versions/claude-spec/"><span class="tag">THREE.JS</span><h3>Claude-Spec <em>House</em></h3><p>One hero, one key light per room — the portrayal redesign with beat camera and signature moments.</p><span class="open">OPEN <b>↗</b></span></a>
+<a class="world reveal" href="/versions/cinematic/"><span class="tag">THREE.JS</span><h3>Cinematic <em>House</em></h3><p>Spline camera, procedural textures, bloom and chapter title cards through the same house.</p><span class="open">OPEN <b>↗</b></span></a>
+<a class="world reveal" href="/versions/deewaron-v1/"><span class="tag">THREE.JS</span><h3>Deewaron Ke Peeche <em>v1</em></h3><p>The first house-travel version — follow the cat in, glass walls, glowing wiring, terrace at night.</p><span class="open">OPEN <b>↗</b></span></a>
+<a class="world reveal" href="/versions/island-workshop/"><span class="tag">THREE.JS</span><h3>Anish's <em>Workshop</em></h3><p>A floating miniature island — gear windmill, code factory, project stalls and a lighthouse.</p><span class="open">OPEN <b>↗</b></span></a>
+<a class="world reveal" href="/versions/internet-died/"><span class="tag">THREE.JS</span><h3>The Day The Internet <em>Died</em></h3><p>A scroll-driven apocalypse — countdown, meteor, ash winter, and dawn. Scroll up to rewind it.</p><span class="open">OPEN <b>↗</b></span></a>
+</div>
+<p class="worldsFoot reveal">All of them together: <a href="/versions/">Purane versions gallery →</a></p></section>
 
 <section id="play"><div class="kicker reveal">PLAY</div>
 <h2 class="playHead silver reveal">BREAK IT IF YOU CAN</h2>
